@@ -40,12 +40,17 @@
     @media(max-width:720px) { .shell { width:calc(100% - 32px); } .hero { grid-template-columns:1fr; min-height:0; padding:28px; } .art { width:min(75%,260px); margin:14px auto 0; } header { padding:20px 0; } footer { flex-wrap:wrap; } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
   <div class="shell">
-    <header>
-      <div class="brand"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6m8-12 5 6-5 6M14 4l-4 16"/></svg></span> Hello Studio</div>
-      <div class="status"><span class="dot"></span> ONLINE</div>
+    <header class="site-header">
+      <a class="brand" href="hello-world.html"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6m8-12 5 6-5 6M14 4l-4 16"/></svg></span> Hello Studio</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="hello-world.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </header>
     <main>
       <section class="hero" aria-labelledby="greeting">

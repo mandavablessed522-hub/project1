@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Hello World — A little digital hello</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --accent:#8c82ff; --glow:#36d9e8; --text:#f4f5ff; --muted:#aab4d0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 43%),radial-gradient(ellipse at 90% 80%,color-mix(in srgb,var(--glow) 13%,transparent),transparent 40%); }
+    body::after { content:""; position:fixed; inset:0; pointer-events:none; opacity:.17; background-image:linear-gradient(#8794bd 1px,transparent 1px),linear-gradient(90deg,#8794bd 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 90%); }
+    .shell { position:relative; z-index:1; width:min(1120px,calc(100% - 48px)); min-height:100vh; margin:auto; display:flex; flex-direction:column; }
+    header,footer { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    header { padding:30px 0; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; }
+    .mark { width:38px; height:38px; display:grid; place-items:center; border:1px solid #ffffff30; border-radius:12px; background:#ffffff0b; color:var(--glow); }
+    .status { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.8rem; letter-spacing:.06em; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#55e6ae; box-shadow:0 0 12px #55e6ae88; }
+    main { flex:1; display:grid; align-items:center; padding:36px 0; }
+    .hero { position:relative; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; min-height:460px; overflow:hidden; padding:clamp(28px,5vw,72px); border:1px solid #b4bcff30; border-radius:30px; background:linear-gradient(135deg,#ffffff10,#ffffff04 65%); box-shadow:0 28px 90px #0005,inset 0 1px #ffffff17; }
+    .copy { position:relative; z-index:2; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; padding:7px 12px; border:1px solid #ffffff24; border-radius:999px; background:#ffffff08; color:var(--glow); font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { margin:24px 0 14px; font-size:clamp(3.5rem,7.6vw,6.6rem); line-height:.94; letter-spacing:-.075em; font-weight:800; }
+    h1 span { display:block; background:linear-gradient(110deg,var(--accent),var(--glow)); background-clip:text; -webkit-background-clip:text; color:transparent; }
+    p { margin:0; max-width:420px; color:var(--muted); font-size:clamp(1rem,1.6vw,1.18rem); line-height:1.65; }
+    button { font:inherit; cursor:pointer; color:var(--text); border:1px solid #ffffff30; border-radius:12px; padding:12px 18px; background:#ffffff0b; transition:transform .2s,background .2s; }
+    button:hover { transform:translateY(-2px); background:#ffffff19; }
+    button:focus-visible { outline:2px solid var(--glow); outline-offset:4px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .primary { background:linear-gradient(115deg,var(--accent),var(--glow)); color:#101526; font-weight:750; border:0; }
+    .primary:hover { background:linear-gradient(115deg,var(--accent),var(--glow)); }
+    .art { position:relative; width:calc(100% + 32px); margin-left:-12px; }
+    .art svg { width:100%; display:block; overflow:visible; }
+    .orbit { transform-origin:200px 200px; animation:turn 38s linear infinite; }
+    @keyframes turn { to { transform:rotate(360deg); } }
+    footer { padding:24px 0 30px; color:var(--muted); font-size:.8rem; }
+    .code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    @media(max-width:720px) { .shell { width:calc(100% - 32px); } .hero { grid-template-columns:1fr; min-height:0; padding:28px; } .art { width:min(75%,260px); margin:14px auto 0; } header { padding:20px 0; } footer { flex-wrap:wrap; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6 3 12l5 6m8-12 5 6-5 6M14 4l-4 16"/></svg></span> Hello Studio</div>
+      <div class="status"><span class="dot"></span> ONLINE</div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="greeting">
+        <div class="copy">
+          <div class="eyebrow">✦ &nbsp; Welcome aboard</div>
+          <h1 id="greeting">Hello <span>World.</span></h1>
+          <p>A small greeting from the digital universe. Your first page, ready to make a great impression.</p>
+          <div class="actions"><button class="primary" id="palette" type="button">Change colors <span aria-hidden="true">↗</span></button><button id="copy" type="button">Copy hello</button></div>
+          <span id="notice" role="status" aria-live="polite" style="display:block;min-height:1.3em;margin-top:10px;color:var(--muted);font-size:.8rem"></span>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="halo"><stop stop-color="var(--accent)" stop-opacity=".55"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+              <linearGradient id="line" x1="55" y1="45" x2="350" y2="355" gradientUnits="userSpaceOnUse"><stop stop-color="var(--glow)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient>
+              <clipPath id="sphere"><circle cx="200" cy="200" r="116"/></clipPath>
+              <radialGradient id="body" cx="32%" cy="23%" r="80%"><stop stop-color="var(--accent)" stop-opacity=".5"/><stop offset="1" stop-color="#111832"/></radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="198" fill="url(#halo)"/>
+            <circle cx="200" cy="200" r="116" fill="url(#body)" stroke="url(#line)" stroke-width="1.5"/>
+            <g clip-path="url(#sphere)" stroke="url(#line)" stroke-width="1" opacity=".75" transform="rotate(-20 200 200)">
+              <ellipse cx="200" cy="200" rx="87" ry="116"/><ellipse cx="200" cy="200" rx="48" ry="116"/><path d="M200 84v232"/>
+              <ellipse cx="200" cy="200" rx="116" ry="78"/><ellipse cx="200" cy="200" rx="116" ry="37"/><path d="M84 200h232"/>
+              <path d="M90 137q110 35 220 0M90 263q110-35 220 0"/>
+            </g>
+            <g class="orbit"><ellipse cx="200" cy="200" rx="175" ry="64" transform="rotate(-28 200 200)" stroke="url(#line)" stroke-width="1.5"/><circle cx="355" cy="122" r="5" fill="var(--glow)"/><circle cx="48" cy="281" r="3" fill="var(--accent)"/></g>
+            <g fill="var(--glow)" opacity=".8"><circle cx="85" cy="65" r="2"/><circle cx="333" cy="288" r="2"/><circle cx="265" cy="48" r="1.5"/><path d="m54 155 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></g>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <footer><span class="code">&lt;hello-world /&gt;</span><span>Made for the web · 2026</span></footer>
+  </div>
+  <script>
+    const palettes = [['#8c82ff','#36d9e8'],['#ff82b2','#ffc36b'],['#55e6ae','#67a7ff'],['#c790ff','#ff91a4']];
+    let paletteIndex = 0;
+    document.getElementById('palette').addEventListener('click', () => {
+      paletteIndex = (paletteIndex + 1) % palettes.length;
+      document.documentElement.style.setProperty('--accent', palettes[paletteIndex][0]);
+      document.documentElement.style.setProperty('--glow', palettes[paletteIndex][1]);
+    });
+    const notice = document.getElementById('notice');
+    document.getElementById('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('Hello World!'); notice.textContent = 'Greeting copied!'; }
+      catch { notice.textContent = 'Hello World!'; }
+    });
+  </script>
+</body>
+</html>
